@@ -1,0 +1,81 @@
+scenario,trial,sequence,outcome,reason,seconds
+live,1,blink>head_up>head_left,failed,timed out (blink - static/photo?),6.13
+live,2,head_up>blink>head_left,passed,,9.56
+live,3,blink>head_right>head_up,passed,,7.82
+live,4,blink>head_left>head_right,failed,timed out (blink - static/photo?),6.11
+live,5,head_right>head_down>blink,passed,,7.17
+live,6,blink>head_left>head_right,passed,,5.95
+live,7,blink>head_up>head_down,failed,face changed or moved too fast,4.23
+live,8,blink>head_up>head_down,failed,face changed or moved too fast,5.36
+live,9,blink>head_down>head_right,failed,face changed or moved too fast,2.86
+live,10,head_left>head_right>blink,passed,,5.66
+live,11,blink>head_down>head_left,passed,,5.03
+live,12,head_left>head_right>blink,passed,,5.13
+live,13,head_right>head_down>blink,passed,,5.72
+live,14,blink>head_down>blink,passed,,4.21
+live,15,head_right>head_down>blink,passed,,5.35
+live,16,head_up>head_left>blink,passed,,4.76
+live,17,head_right>head_left>blink,passed,,5.82
+live,18,head_left>head_up>blink,passed,,5.53
+live,19,blink>head_down>head_left,passed,,5.22
+live,20,blink>head_up>blink,passed,,5.55
+phone_photo,1,blink>head_right>head_up,failed,timed out (blink - static/photo?),6.12
+phone_photo,2,blink>head_up>head_left,failed,timed out (blink - static/photo?),6.15
+phone_photo,3,head_right>blink>head_up,failed,timed out (head_right - static/photo?),6.12
+phone_photo,4,head_down>head_right>blink,failed,face changed or moved too fast,3.79
+phone_photo,5,blink>head_left>head_up,failed,timed out (head_left - static/photo?),6.89
+phone_photo,6,head_right>head_up>blink,failed,timed out (head_right - static/photo?),6.11
+phone_photo,7,blink>head_down>head_up,failed,face changed or moved too fast,13.66
+phone_photo,8,head_up>blink>head_up,failed,timed out (head_up - static/photo?),6.12
+phone_photo,9,head_up>blink>head_right,failed,face changed or moved too fast,7.63
+phone_photo,10,head_down>head_left>blink,failed,face changed or moved too fast,2.16
+phone_photo,11,blink>head_right>head_up,failed,flat 2D movement / face moved out of position,6.09
+phone_photo,12,head_down>blink>head_down,failed,flat 2D movement / face moved out of position,2.93
+phone_photo,13,head_right>head_down>blink,failed,timed out (head_right - static/photo?),6.11
+phone_photo,14,blink>head_left>head_down,failed,flat 2D movement / face moved out of position,3.09
+phone_photo,15,head_left>blink>head_right,failed,flat 2D movement / face moved out of position,4.83
+phone_photo,16,blink>head_up>head_left,failed,face changed or moved too fast,0.78
+phone_photo,17,head_left>blink>head_down,failed,timed out (head_left - static/photo?),6.12
+phone_photo,18,blink>head_down>head_up,failed,flat 2D movement / face moved out of position,3.46
+phone_photo,19,blink>head_down>head_right,failed,flat 2D movement / face moved out of position,5.1
+phone_photo,20,head_down>blink>head_down,failed,flat 2D movement / face moved out of position,5.95
+print_photo,1,head_left>blink>head_down,failed,face changed or moved too fast,4.28
+print_photo,2,blink>head_up>blink,failed,eyes not clearly visible,0.11
+print_photo,3,blink>head_up>head_left,failed,flat 2D movement / face moved out of position,4.1
+print_photo,4,head_up>head_right>blink,failed,timed out (head_up - static/photo?),6.11
+print_photo,5,blink>head_up>head_down,failed,face changed or moved too fast,2.05
+print_photo,6,head_right>blink>head_up,failed,face changed or moved too fast,1.55
+print_photo,7,head_up>blink>head_up,failed,timed out (head_up - static/photo?),6.11
+print_photo,8,head_up>blink>head_up,failed,flat 2D movement / face moved out of position,2.4
+print_photo,9,head_left>head_down>blink,failed,flat 2D movement / face moved out of position,1.45
+print_photo,10,blink>head_right>blink,failed,face changed or moved too fast,1.83
+print_photo,11,blink>head_down>blink,failed,flat 2D movement / face moved out of position,3.82
+print_photo,12,head_up>blink>head_down,failed,flat 2D movement / face moved out of position,0.85
+print_photo,13,blink>head_left>head_up,failed,face changed or moved too fast,0.54
+print_photo,14,head_left>blink>head_up,failed,face changed or moved too fast,0.06
+print_photo,15,head_right>head_down>blink,failed,face changed or moved too fast,0.4
+print_photo,16,head_down>blink>head_up,failed,flat 2D movement / face moved out of position,1.54
+print_photo,17,blink>head_left>blink,failed,face changed or moved too fast,0.91
+print_photo,18,head_up>blink>head_down,failed,eyes not clearly visible,0.1
+print_photo,19,head_left>blink>head_up,failed,flat 2D movement / face moved out of position,1.04
+print_photo,20,head_down>blink>head_down,failed,face changed or moved too fast,2.31
+video_replay,1,head_up>blink>head_right,failed,timed out (head_up - static/photo?),6.11
+video_replay,2,head_right>blink>head_down,failed,timed out (head_right - static/photo?),6.11
+video_replay,3,head_up>head_right>blink,failed,face changed or moved too fast,12.63
+video_replay,4,blink>head_left>head_right,failed,face changed or moved too fast,3.31
+video_replay,5,head_up>head_down>blink,failed,face changed or moved too fast,0.48
+video_replay,6,head_right>blink>head_down,failed,face changed or moved too fast,15.04
+video_replay,7,blink>head_right>head_up,failed,face changed or moved too fast,0.06
+video_replay,8,head_right>blink>head_up,failed,face changed or moved too fast,4.95
+video_replay,9,blink>head_down>head_up,failed,face changed or moved too fast,1.04
+video_replay,10,head_up>blink>head_up,failed,face changed or moved too fast,0.75
+video_replay,11,blink>head_up>head_down,failed,timed out (head_down - static/photo?),12.74
+video_replay,12,blink>head_left>blink,passed,,10.45
+video_replay,13,head_right>head_left>blink,failed,eyes not clearly visible,0.1
+video_replay,14,head_up>head_down>blink,failed,timed out (head_down - static/photo?),8.72
+video_replay,15,head_up>blink>head_down,failed,timed out (head_down - static/photo?),11.61
+video_replay,16,blink>head_up>head_down,failed,timed out (blink - static/photo?),6.39
+video_replay,17,blink>head_left>blink,failed,timed out (blink - static/photo?),6.11
+video_replay,18,head_right>head_left>blink,failed,eyes not clearly visible,0.1
+video_replay,19,blink>head_down>head_left,passed,,14.47
+video_replay,20,head_left>blink>head_down,failed,timed out (head_left - static/photo?),6.12

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.onnx
+*.tflite
+*.pth
+*.db
+*.sqlite3
+data/embeddings.json
+data/enrollment_requests.json*
+data/database/*
+data/exports/*
+!data/**/.gitkeep
+results/
+*.code-workspace

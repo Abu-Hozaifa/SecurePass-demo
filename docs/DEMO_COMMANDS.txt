@@ -1,0 +1,195 @@
+SECUREPASS - DEMO COMMANDS
+======================================
+
+Run every command in PowerShell, one at a time, in this order.
+In any camera window: press  q  or  Esc  to quit.
+Before starting: close Zoom, Teams and the Windows Camera app.
+Keep ready: a printed photo of your face, and a photo + short head-turn video on your phone.
+
+
+----------------------------------------------------------------------
+STEP 0 - Open the project folder
+----------------------------------------------------------------------
+cd "C:\path\to\SecurePass"
+
+
+----------------------------------------------------------------------
+STEP 1 - Check software versions and camera
+----------------------------------------------------------------------
+.\.venv\Scripts\python.exe check_environment.py
+
+Shows: Python, OpenCV, ONNX Runtime versions and whether the camera opens.
+
+
+----------------------------------------------------------------------
+STEP 2 - Function: Face detection (Milestone 1)
+----------------------------------------------------------------------
+.\.venv\Scripts\python.exe webcam_demo.py
+
+Shows: green box around the face, 5 landmark points, face count, FPS.
+Say: "YuNet detector, runs on the CPU, gives 5 landmarks we use later."
+Press q to close.
+
+
+----------------------------------------------------------------------
+STEP 3 - Function: Student enrolment (Milestone 2)
+----------------------------------------------------------------------
+List enrolled students:
+.\.venv\Scripts\python.exe enroll.py --list
+
+Enrol a new student (press SPACE 5 times, turn head slightly between presses):
+.\.venv\Scripts\python.exe enroll.py --id STUDENT002 --name "Student Two"
+
+Check again:
+.\.venv\Scripts\python.exe enroll.py --list
+
+Say: "No photo is saved. Only 128 numbers (an embedding) per sample."
+
+(Only if asked how data is deleted - DO NOT run this during the demo
+ unless you want to remove that student:)
+.\.venv\Scripts\python.exe enroll.py --remove STUDENT002
+
+
+----------------------------------------------------------------------
+STEP 4 - Function: Face recognition
+----------------------------------------------------------------------
+.\.venv\Scripts\python.exe recognize_demo.py
+
+Shows: name + match score for enrolled faces, "Unknown" for others.
+Say: "SFace model, cosine similarity, threshold 0.363."
+Press q to close.
+
+
+----------------------------------------------------------------------
+STEP 5 - Function: Class session + attendance + liveness (MAIN DEMO)
+----------------------------------------------------------------------
+5a. Show that attendance REFUSES to run without a session:
+.\.venv\Scripts\python.exe attendance.py
+    -> prints "ERROR: no class session is open"
+
+5b. Open a class session:
+.\.venv\Scripts\python.exe session.py open --course CS101
+
+5c. Start the attendance station:
+.\.venv\Scripts\python.exe attendance.py
+
+    In the camera window, show these one by one:
+    1) LIVE FACE: look straight, then complete the 3 RANDOM tasks asked on screen
+       (head LEFT / RIGHT / UP / DOWN or BLINK by default),
+       looking straight between tasks. Identity is re-verified at the end.
+       -> "Attendance marked: <name>"
+    2) SAME PERSON AGAIN: do the challenge again.
+       -> "already marked in this session"   (duplicate blocked)
+    3) PRINTED PHOTO: hold it in front of the camera.
+       -> "Liveness failed ... - try again"   (nothing saved)
+    4) PHONE PHOTO: hold the phone in front of the camera.
+       -> "Liveness failed ..."               (nothing saved)
+    5) VIDEO ON PHONE: play it in front of the camera.
+       -> "Liveness failed ..."
+    Press q to close.
+
+5d. Close the session and list all sessions:
+.\.venv\Scripts\python.exe session.py close
+.\.venv\Scripts\python.exe session.py list
+
+Say: "One record per student per session, enforced by the database itself.
+      A photo cannot turn its head, and the direction is random."
+
+
+----------------------------------------------------------------------
+STEP 6 - Function: Second session the same day (shows per-session rule)
+----------------------------------------------------------------------
+.\.venv\Scripts\python.exe session.py open --course BCS-754
+.\.venv\Scripts\python.exe attendance.py
+    -> the same student CAN be marked again (new lecture). Press q.
+.\.venv\Scripts\python.exe session.py close
+
+
+----------------------------------------------------------------------
+STEP 7 - Function: Faculty dashboard (Milestone 5)
+----------------------------------------------------------------------
+.\.venv\Scripts\python.exe -m streamlit run dashboard.py
+
+Opens in the browser. Passcode (left sidebar): admin123
+Show tabs: By session -> present/absent list
+           Security events -> failed liveness + duplicate attempts
+           By student -> attendance percentage
+           Download CSV button
+Stop it: click the PowerShell window and press Ctrl + C
+
+
+----------------------------------------------------------------------
+STEP 8 - Function: Export attendance to CSV
+----------------------------------------------------------------------
+Find the session number first:
+.\.venv\Scripts\python.exe session.py list
+
+Export one session (replace 2 with the number you saw):
+.\.venv\Scripts\python.exe export_attendance.py --session 2
+
+Export today's attendance:
+.\.venv\Scripts\python.exe export_attendance.py
+
+Files are saved in: data\exports\
+
+
+----------------------------------------------------------------------
+STEP 9 - Function: Passive anti-spoofing model (why we did NOT use it)
+----------------------------------------------------------------------
+.\.venv\Scripts\python.exe recognize_demo.py --model-liveness
+
+Show live face, then printed photo, then phone photo.
+-> The "real" score stays near 1.00 even for photos.
+Say: "This model scored all 180 attack frames as real on our webcam,
+      so we built the random head-turn + blink challenge instead."
+Press q to close.
+
+
+----------------------------------------------------------------------
+STEP 10 - Automated tests
+----------------------------------------------------------------------
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+Must end with:  Ran 100 tests ... OK
+
+
+----------------------------------------------------------------------
+STEP 11 - Evaluation tool (for Monday's volunteer study, show if asked)
+----------------------------------------------------------------------
+.\.venv\Scripts\python.exe evaluate.py --help
+
+Capture 10 test samples of a person:
+.\.venv\Scripts\python.exe evaluate.py probe --subject STUDENT001 --count 10
+
+Run 3 full attendance attempts and log them:
+.\.venv\Scripts\python.exe evaluate.py trial --subject STUDENT001 --scenario live --trials 3
+
+Attack trials:
+.\.venv\Scripts\python.exe evaluate.py trial --subject STUDENT001 --scenario print_photo --trials 2
+.\.venv\Scripts\python.exe evaluate.py trial --subject STUDENT001 --scenario phone_photo --trials 2
+.\.venv\Scripts\python.exe evaluate.py trial --subject STUDENT001 --scenario video_replay --trials 2
+
+Time every stage:
+.\.venv\Scripts\python.exe evaluate.py bench --frames 300
+
+Calculate all results (FAR, FRR, EER, APCER, BPCER, ACER, latency):
+.\.venv\Scripts\python.exe evaluate.py report
+
+
+NOTE: Anything run in Step 11 during a demo is saved in the results\ folder
+and would be mixed into Monday's real results. After a demo, delete it:
+Remove-Item -Recurse -Force results
+
+
+----------------------------------------------------------------------
+IF SOMETHING GOES WRONG
+----------------------------------------------------------------------
+"no class session is open"        -> run: .\.venv\Scripts\python.exe session.py open --course CS101
+"Session ... is still open"        -> run: .\.venv\Scripts\python.exe session.py close
+Camera does not open               -> close Teams/Zoom/Camera app, or add  --camera 1  to the command
+"No module named cv2"              -> you typed  python  instead of  .\.venv\Scripts\python.exe
+Head turn not detected             -> turn further and hold, or run:
+                                      .\.venv\Scripts\python.exe attendance.py --turn-threshold 0.25
+Recognition says Unknown for you   -> better light on the face, or re-enrol:
+                                      .\.venv\Scripts\python.exe enroll.py --id STUDENT001 --name "Student One"
+PowerShell blocks scripts          -> Set-ExecutionPolicy -Scope CurrentUser RemoteSigned

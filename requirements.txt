@@ -1,0 +1,6 @@
+opencv-contrib-python>=4.8,<5
+numpy>=1.26,<2
+onnxruntime>=1.18
+mediapipe==0.10.21
+streamlit>=1.50
+pandas>=2.0
